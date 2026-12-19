@@ -27,14 +27,14 @@ window.SITE = {
   about: {
     lead: "I’m Khodijah, a content strategist and marketer who plans the thinking and then makes the work.",
     intro: "My work spans content strategy, audience research, content planning, brand messaging, storytelling and short-form video. I care about what a piece of content is for, not only how it looks.",
-    experience: "[Your experience: how long you have worked in content marketing, the roles you have held and the kinds of businesses you have supported]",
+    experience: "My experience spans content marketing, content strategy and creative content production. I've worked with brands across different industries, contributing to content planning, audience-focused messaging, video creation, campaign development and social media communication. I've also explored event videography, capturing experiences and translating moments into engaging visual stories. My work includes educational and promotional videos, carousels, content calendars, video scripts and brand storytelling.",
     approach: [
       { heading: "Strategy", text: "Start with the business objective and the audience, then decide what to say, where and why." },
       { heading: "Storytelling", text: "Find the human angle in a product or service so the message is clear and worth remembering." },
       { heading: "Creation", text: "Script, shoot, design and publish, then learn from how people respond." }
     ],
     expertise: ["Content strategy", "Audience research", "Content planning", "Brand messaging", "Storytelling", "Short-form video", "Event coverage", "Carousels & graphics"],
-    interests: "[Your professional interests, e.g. the industries, topics or formats you most want to work on]"
+    interests: "I'm particularly interested in content strategy, brand storytelling, audience research, digital marketing and the intersection of creativity and business growth. I enjoy understanding how audiences connect with brands and developing content that communicates value, builds trust and supports business objectives. I'm especially interested in working with startups, SaaS and technology-driven businesses."
   },
 
   /* ---------------- BRAND CASE STUDIES ----------------
@@ -80,15 +80,15 @@ window.SITE = {
         { value: "[—]", label: "[Metric name]" }
       ],
       deliverables: [
-        { type: "Video", title: "[Pendpay video 1 title]", image: "", link: "videos/pendpay-1.mp4" },
-        { type: "Video", title: "[Pendpay video 2 title]", image: "", link: "videos/pendpay-2.mp4" }
+        { type: "Video", title: "Meet Pendpay: safer, faster payments", image: "", link: "videos/pendpay-1.mp4" },
+        { type: "Video", title: "Pendpay FAQ: can you recover money sent to a seller?", image: "", link: "videos/pendpay-2.mp4" }
       ]
     },
     {
       id: "shyne",
       name: "Shyne",
       cover: "images/shyne-cover.jpg",
-      summary: "[One line on what you did for Shyne]",
+      summary: "Content marketing activities to strengthen brand communication and audience engagement.",
       intro: "[Brand introduction: what Shyne does and who it serves]",
       objectives: ["[Objective 1]", "[Objective 2]", "[Objective 3]"],
       responsibilities: ["[Your role and main responsibility]", "[What you personally contributed]", "[Who you worked with]"],
@@ -107,7 +107,7 @@ window.SITE = {
       id: "virtual-haven",
       name: "Virtual Haven",
       cover: "images/virtual-haven-cover.jpg",
-      summary: "[One line on what you did for Virtual Haven]",
+      summary: "Created educational and promotional content, developed video scripts and supported marketing efforts to attract and convert prospective students.",
       intro: "[Brand introduction: what Virtual Haven does and who it serves]",
       objectives: ["[Objective 1]", "[Objective 2]", "[Objective 3]"],
       responsibilities: ["[Your role and main responsibility]", "[What you personally contributed]", "[Who you worked with]"],
@@ -130,11 +130,11 @@ window.SITE = {
      category must be one of: Educational, Promotional, Talking-head,
      Product & service, Experimental & personal                       */
   videos: [
-    { category: "Educational", title: "[Educational video title]", description: "[What it teaches and for whom]", contribution: "[e.g. script, filming, edit]", video: "videos/reel-1.mp4", thumbnail: "images/video-1.jpg" },
-    { category: "Promotional", title: "[Promotional video title]", description: "[What it promotes and the goal]", contribution: "[Your contribution]", video: "videos/reel-2.mp4", thumbnail: "images/video-2.jpg" },
-    { category: "Talking-head", title: "[Talking-head video title]", description: "[Topic and hook]", contribution: "[Your contribution]", video: "videos/reel-3.mp4", thumbnail: "images/video-3.jpg" },
-    { category: "Experimental & personal", title: "[Personal video title]", description: "[The idea you were testing]", contribution: "[Your contribution]", video: "videos/reel-1.mp4", thumbnail: "images/video-4.jpg" },
-    { category: "Educational", title: "[Second educational video]", description: "[Short description]", contribution: "[Your contribution]", video: "https://drive.google.com/file/d/1efQMEfRxhnsqzwX39wNL4pofYhJlQOQG/view", thumbnail: "images/video-5.jpg" }
+    { category: "Educational", title: "How to find the perfect spot to record your videos", description: "[What it teaches and for whom]", contribution: "[e.g. script, filming, edit]", video: "videos/reel-1.mp4", thumbnail: "images/video-1.jpg" },
+    { category: "Promotional", title: "Fashion & lifestyle brand promo", description: "[What it promotes and the goal]", contribution: "[Your contribution]", video: "videos/reel-2.mp4", thumbnail: "images/video-2.jpg" },
+    { category: "Talking-head", title: "In the studio: talking content strategy", description: "[Topic and hook]", contribution: "[Your contribution]", video: "videos/reel-3.mp4", thumbnail: "images/video-3.jpg" },
+    { category: "Experimental & personal", title: "Creator tips: recording with what you have", description: "[The idea you were testing]", contribution: "[Your contribution]", video: "videos/reel-1.mp4", thumbnail: "images/video-4.jpg" },
+    { category: "Educational", title: "Animated explainer: how the app works", description: "[Short description]", contribution: "[Your contribution]", video: "videos/reel-5.mp4", thumbnail: "images/video-5.jpg" }
   ],
 
   /* ---------------- EVENTS (currently hidden from the site; kept here for later) ---------------- */
