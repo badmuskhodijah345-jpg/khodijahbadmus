@@ -130,10 +130,10 @@ window.SITE = {
      category must be one of: Educational, Promotional, Talking-head,
      Product & service, Experimental & personal                       */
   videos: [
-    { category: "Educational", title: "[Educational video title]", description: "[What it teaches and for whom]", contribution: "[e.g. script, filming, edit]", video: "https://drive.google.com/file/d/1IbJwDSvvELl93O0806CKD9TzXCfjayVy/view", thumbnail: "images/video-1.jpg" },
-    { category: "Promotional", title: "[Promotional video title]", description: "[What it promotes and the goal]", contribution: "[Your contribution]", video: "https://drive.google.com/file/d/1Bu1z-3cCCbqH9cbWvZ3QW99GpmMH-zQg/view", thumbnail: "images/video-2.jpg" },
-    { category: "Talking-head", title: "[Talking-head video title]", description: "[Topic and hook]", contribution: "[Your contribution]", video: "https://drive.google.com/file/d/1HVlUN_KkKQz8jKPhYJqhZXXpyFBaMysW/view", thumbnail: "images/video-3.jpg" },
-    { category: "Experimental & personal", title: "[Personal video title]", description: "[The idea you were testing]", contribution: "[Your contribution]", video: "https://drive.google.com/file/d/118v4_otnJHDMzwWdCLNLm2zWtDTQylad/view", thumbnail: "images/video-4.jpg" },
+    { category: "Educational", title: "[Educational video title]", description: "[What it teaches and for whom]", contribution: "[e.g. script, filming, edit]", video: "videos/reel-1.mp4", thumbnail: "images/video-1.jpg" },
+    { category: "Promotional", title: "[Promotional video title]", description: "[What it promotes and the goal]", contribution: "[Your contribution]", video: "videos/reel-2.mp4", thumbnail: "images/video-2.jpg" },
+    { category: "Talking-head", title: "[Talking-head video title]", description: "[Topic and hook]", contribution: "[Your contribution]", video: "videos/reel-3.mp4", thumbnail: "images/video-3.jpg" },
+    { category: "Experimental & personal", title: "[Personal video title]", description: "[The idea you were testing]", contribution: "[Your contribution]", video: "videos/reel-1.mp4", thumbnail: "images/video-4.jpg" },
     { category: "Educational", title: "[Second educational video]", description: "[Short description]", contribution: "[Your contribution]", video: "https://drive.google.com/file/d/1efQMEfRxhnsqzwX39wNL4pofYhJlQOQG/view", thumbnail: "images/video-5.jpg" }
   ],
 

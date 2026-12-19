@@ -65,10 +65,13 @@ section{padding:clamp(72px,10vw,150px) var(--pad)}
 .hright p{margin-bottom:24px;font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.hero{display:flex;flex-direction:column;margin-top:-9vw}.portrait{order:-1}.hleft{margin-top:8px}.portrait{width:min(100%,430px);align-self:center}.portrait img{height:auto;max-height:620px}.hleft,.hright{padding:0;width:100%;align-self:stretch}.hright{padding-bottom:48px}}
-.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px);padding:clamp(20px,3vw,40px) var(--pad);background:var(--wine);margin:0 calc(var(--pad)*-1)}
+.reel{overflow:hidden;padding:clamp(20px,3vw,40px) 0;background:var(--lime);margin:0 calc(var(--pad)*-1)}
+#reeltrack{display:flex;width:max-content;animation:reelscroll 55s linear infinite}
+#reeltrack.paused{animation-play-state:paused}
+@keyframes reelscroll{to{transform:translateX(-50%)}}
+.reel button{flex:0 0 auto;width:min(23vw,250px);margin-right:clamp(8px,1.4vw,20px)}
 .reel .thumb{aspect-ratio:9/13;border-radius:12px}
 .reel span.lab{display:block;color:var(--cream);font-size:13px;margin-top:8px;font-weight:700;text-align:left}
-@media (max-width:640px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.reel>*{flex:0 0 58%;scroll-snap-align:start}}
 
 /* placeholders + thumbs */
 .thumb{position:relative;width:100%;overflow:hidden;background:var(--sand);color:var(--wine);display:flex;align-items:center;justify-content:center;text-align:center}
@@ -295,8 +298,11 @@ const vcard=(v,key,i)=>`<button class="card rv" data-open="${key}:${i}">
   <h3>${T(v.title)}</h3><p>${T(v.description)}</p>
   <div class="meta">${esc(v.category)} · My contribution: ${T(v.contribution)}</div></button>`;
 
-/* hero reel: first item of each kind */
-$('#reel').innerHTML=S.videos.slice(0,4).map((v,i)=>`<button data-open="videos:${i}"><div class="thumb">${thumb(v.thumbnail,'Video: your work here',v.video)}<span class="play"></span></div><span class="lab">${esc(v.category)}</span></button>`).join('');
+/* hero reel: first four videos, duplicated into an endlessly scrolling track */
+const reelItem=(v,i)=>`<button data-open="videos:${i}"><div class="thumb">${isFile(safe(v.video))?`<video src="${esc(safe(v.video))}#t=0.5" ${v.thumbnail?`poster="${esc(v.thumbnail)}"`:''} muted loop playsinline preload="metadata"></video>`:thumb(v.thumbnail,'Video: your work here',v.video)}<span class="play"></span></div><span class="lab">${esc(v.category)}</span></button>`;
+const rsrc=S.videos.slice(0,4).map((v,i)=>({v,i})).sort(()=>Math.random()-.5);
+const ritems=rsrc.map(({v,i})=>reelItem(v,i)).join('');
+$('#reel').innerHTML=`<div id="reeltrack">${ritems}${ritems}</div>`;
 
 $('#approach').innerHTML=S.about.approach.map(a=>`<div><h3>${T(a.heading)}</h3><p>${T(a.text)}</p></div>`).join('');
 $('#tags').innerHTML=S.about.expertise.map(x=>`<span>${T(x)}</span>`).join('');
@@ -342,9 +348,9 @@ function open(key,i){
       :(!v.text&&!v.link?'<div class="stage"><p class="empty">Sample placeholder. Add images, text or a link for this item in content.js.</p></div>':''))
       +`<h3>${T(v.title)}</h3><p>${T(v.description)}</p>`+(v.text?`<div class="script-text">${esc(v.text)}</div>`:'')+(v.link?ext(v.link,'Open full sample'):'');
   }else h=player(v)+`<h3>${T(v.title)}</h3><p>${T(v.description)}</p><p class="meta">${esc(v.category)} · My contribution: ${T(v.contribution)}</p>`;
-  $('#vbody').innerHTML=h;view.showModal();
+  $('#vbody').innerHTML=h;view.showModal();$('#reeltrack')?.classList.add('paused');
 }
-view.addEventListener('close',()=>$('#vbody').innerHTML='');
+view.addEventListener('close',()=>{$('#vbody').innerHTML='';$('#reeltrack')?.classList.remove('paused')});
 
 /* case studies */
 const box=$('#casebox');
@@ -376,7 +382,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]'),a=e.target.closest('[data-dir]');
   if(o){const[k,i]=o.dataset.open.split(':');open(k,+i)}
   if(d){const[n,i]=d.dataset.del.split(':'),b=S.brands[n],x=b.deliverables[i],vid=x.type==='Video';
-    $('#vbody').innerHTML=(vid?player({title:x.title,video:x.link,thumbnail:x.image}):`<div class="stage">${x.image?`<img src="${esc(x.image)}" alt="${esc(plain(x.title))}">`:'<p class="empty">Deliverable placeholder. Add an image or link in content.js.</p>'}</div>${x.link?ext(x.link,'Open'):''}`)+`<h3>${T(x.title)}</h3><p class="meta">${esc(b.name)} · ${esc(x.type)}</p>`;view.showModal()}
+    $('#vbody').innerHTML=(vid?player({title:x.title,video:x.link,thumbnail:x.image}):`<div class="stage">${x.image?`<img src="${esc(x.image)}" alt="${esc(plain(x.title))}">`:'<p class="empty">Deliverable placeholder. Add an image or link in content.js.</p>'}</div>${x.link?ext(x.link,'Open'):''}`)+`<h3>${T(x.title)}</h3><p class="meta">${esc(b.name)} · ${esc(x.type)}</p>`;view.showModal();$('#reeltrack')?.classList.add('paused')}
   if(a){const s=$('.slides');s.scrollBy({left:a.dataset.dir*s.clientWidth,behavior:'smooth'})}
   if(e.target.closest('[data-close]')||e.target===view)view.close();
 });
