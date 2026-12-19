@@ -1,0 +1,15 @@
+HOW TO UPDATE YOUR PORTFOLIO
+
+1. Open content.js in any text editor (Notepad, TextEdit in plain-text mode, VS Code).
+2. Replace anything in [square brackets] with your own words. Remove the brackets too.
+3. Put images in the "images" folder and write "images/file-name.jpg" in content.js.
+4. For videos, paste a link, or create a "videos" folder for .mp4 files.
+5. Save, then double-click index.html to check it.
+
+PUTTING IT ONLINE
+Drag this whole folder onto https://app.netlify.com/drop (or use Vercel or GitHub Pages),
+then connect your own domain if you have one.
+
+CONTACT FORM
+Add your email in content.js so the form opens the visitor's email app. To receive messages
+directly, create a free form at https://formspree.io and paste its link into formEndpoint.
