@@ -74,11 +74,6 @@ window.SITE = {
         "Produced audience-focused content for social media platforms.",
         "Created content aimed at increasing brand awareness, engagement and potential customer enquiries."
       ],
-      results: [
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" }
-      ],
       deliverables: [
         { type: "Video", title: "Meet Pendpay: safer, faster payments", image: "", link: "videos/pendpay-1.mp4" },
         { type: "Video", title: "Pendpay FAQ: can you recover money sent to a seller?", image: "", link: "videos/pendpay-2.mp4" }
@@ -89,38 +84,75 @@ window.SITE = {
       name: "Shyne",
       cover: "images/shyne-cover.jpg",
       summary: "Content marketing activities to strengthen brand communication and audience engagement.",
-      intro: "[Brand introduction: what Shyne does and who it serves]",
-      objectives: ["[Objective 1]", "[Objective 2]", "[Objective 3]"],
-      responsibilities: ["[Your role and main responsibility]", "[What you personally contributed]", "[Who you worked with]"],
-      strategy: "[Content strategy: audience insight, key message, content pillars and channels]",
-      execution: "[Execution: what was produced, how often and where it was published]",
-      results: [
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" }
+      intro: "Shyne is a creative platform that gives African creatives and artisans the opportunity to showcase their portfolios, promote their work and build visibility for their brands.",
+      objectives: [
+        "Increase awareness of the platform and what it offers African creatives and artisans.",
+        "Educate creatives on how Shyne works and the opportunities it opens up for them.",
+        "Encourage creatives to showcase their work, promote their craft and build a visible personal brand.",
+        "Position Shyne as a go-to community where creative talent across Africa can be discovered."
+      ],
+      responsibilities: [
+        "Worked as a Content Marketer, creating short-form video content for the platform's social channels.",
+        "Handled day-to-day marketing activities, from campaign messaging to audience communication.",
+        "Created educational content that walked creatives through the platform and its benefits.",
+        "Shaped messaging that connected with creatives at different stages, from first-time visitors to active members."
+      ],
+      strategy: {
+        text: "The content focused on education and awareness: introducing the platform clearly, highlighting the real opportunities available to African creatives, addressing common questions and needs, and communicating how Shyne helps creatives gain visibility for their brands.",
+        pillars: [
+          "Platform awareness and introduction.",
+          "Education on opportunities for creatives and artisans.",
+          "Audience needs, questions and pain points.",
+          "Visibility and personal-brand storytelling."
+        ]
+      },
+      execution: [
+        "Created short-form video content introducing the platform and its features.",
+        "Developed educational marketing messages explaining how creatives can benefit.",
+        "Produced awareness-focused content to introduce Shyne to new audiences.",
+        "Communicated the platform's value clearly to encourage sign-ups and participation."
       ],
       deliverables: [
-        { type: "Video", title: "[Shyne video title]", image: "", link: "https://drive.google.com/file/d/1b0V9dJYIEuASQ_NjwJUcmidJviYT_5-E/view" }
+        { type: "Video", title: "[Shyne video title]", image: "", link: "videos/shyne-1.mp4" }
       ]
     },
     {
       id: "virtual-haven",
       name: "Virtual Haven",
-      cover: "images/virtual-haven-cover.jpg",
+      cover: "images/virtual haven.png",
       summary: "Created educational and promotional content, developed video scripts and supported marketing efforts to attract and convert prospective students.",
-      intro: "[Brand introduction: what Virtual Haven does and who it serves]",
-      objectives: ["[Objective 1]", "[Objective 2]", "[Objective 3]"],
-      responsibilities: ["[Your role and main responsibility]", "[What you personally contributed]", "[Who you worked with]"],
-      strategy: "[Content strategy: audience insight, key message, content pillars and channels]",
-      execution: "[Execution: what was produced, how often and where it was published]",
-      results: [
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" },
-        { value: "[—]", label: "[Metric name]" }
+      intro: "Virtual Haven is an educational brand offering a Virtual Assistant training programme designed to equip aspiring and practising VAs with practical skills for the digital workplace.",
+      objectives: [
+        "Build brand awareness for the Virtual Haven training programme.",
+        "Educate aspiring Virtual Assistants on the skills and opportunities in the field.",
+        "Establish credibility as a trusted training provider for virtual assistants.",
+        "Attract prospective students and convert interest into course enquiries."
+      ],
+      responsibilities: [
+        "Worked as a Content Marketer, developing content ideas for the brand's channels.",
+        "Wrote video scripts for educational and promotional content.",
+        "Planned content across the calendar to support awareness and enrolment goals.",
+        "Managed audience enquiries through WhatsApp, guiding prospects towards the programme."
+      ],
+      strategy: {
+        text: "The strategy centred on educational, problem-solving and promotional content: answering the questions the audience was already asking, challenging misconceptions about Virtual Assistant work, and communicating the practical value of the training programme in a way that drives enrolment.",
+        pillars: [
+          "Educational content on Virtual Assistant skills and tools.",
+          "Problem-solving content that addresses audience questions.",
+          "Myth-busting and misconception challenges.",
+          "Promotional content driving course awareness and enquiries."
+        ]
+      },
+      execution: [
+        "Developed content calendars balancing educational, problem-solving and promotional content.",
+        "Created short-form video content for social media platforms.",
+        "Wrote promotional scripts communicating the value of the training programme.",
+        "Implemented content initiatives to drive engagement and course enquiries.",
+        "Followed up on audience enquiries through WhatsApp to support conversion."
       ],
       deliverables: [
-        { type: "Video", title: "[Virtual Haven video 1 title]", image: "", link: "https://drive.google.com/file/d/1tYGHWWBTvfsQJJr2jmvXf-7OV9bJfvOP/view" },
-        { type: "Video", title: "[Virtual Haven video 2 title]", image: "", link: "https://drive.google.com/file/d/1SXFpuaf-78lwOHicqbqD5JXHHi-5K3B1/view" },
+        { type: "Video", title: "[Virtual Haven video 1 title]", image: "", link: "videos/virtualhaven-2.mov" },
+        { type: "Video", title: "[Virtual Haven video 2 title]", image: "", link: "videos/virtualhaven-1.mov" },
         { type: "Carousel", title: "Stop trying to build 5 income skills", image: "", link: "https://drive.google.com/file/d/1Joj1rnktJgnVtP4DHEG_ZOtAmbMi7npK/view" }
       ]
     }
@@ -171,7 +203,7 @@ window.SITE = {
 
   /* ---------------- CONTACT ---------------- */
   contact: {
-    email: "thebadmus29@gmail.com",          // e.g. "hello@yourdomain.com"
+    email: "badmuskhodijah345@gmail.com",          // e.g. "hello@yourdomain.com"
     linkedin: "https://www.linkedin.com/in/kadijah-badmus-contentstrategist-data-analyst",       // full link
     instagram: "",    // shows on the site once you add a link
     tiktok: "",

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khodijah Badmus — Content Strategist & Marketer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2c1a'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23c9e75d' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A personal portfolio website for a content strategist and content marketer, with brand case studies, video and event galleries, a creative library, a strategy process and a contact form. Editorial design in cream, brown and lemon green.">
 <style>
 @font-face{font-family:Oswald;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -89,6 +90,7 @@ section{padding:clamp(72px,10vw,150px) var(--pad)}
 
 /* about */
 .about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,100px);align-items:start}
+.about figure{position:sticky;top:96px}
 .about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 10px 10px}
 .lead{font-size:clamp(28px,3.3vw,50px);line-height:1.18;margin:18px 0 26px}
 .about p+p{margin-top:14px}
@@ -240,7 +242,7 @@ dialog::backdrop{background:#100c0bd9}
 </section>
 
 <section id="videos">
-  <div class="head rv"><h2>Video <em>portfolio</em></h2><p>Short-form and branded video, organised by what each piece is meant to do.</p></div>
+  <div class="head rv"><h2>Video <em>portfolio</em></h2></div>
   <div class="filters" id="vfilters"></div>
   <div class="vgrid" id="vgrid"></div>
 </section>
@@ -279,7 +281,7 @@ const S=window.SITE, $=s=>document.querySelector(s);
 if(!S){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px;background:#fdd">content.js did not load. Check for a missing quote or comma in your last edit.</p>');return}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isPH=s=>/^\[.*\]$/s.test(String(s).trim());
-const T=s=>isPH(s)?`<span class="ph">${esc(s.trim().slice(1,-1))}</span>`:esc(s);
+const T=s=>isPH(s)?'':esc(s);
 const plain=s=>String(s).replace(/^\[|\]$/g,'');
 const isFile=u=>/\.(mp4|webm|mov)(\?.*)?$/i.test(u||'');
 const safe=u=>/^(https?:\/\/|mailto:)/i.test(u||'')||!/^[a-z]+:/i.test(u||'')?u:'';
@@ -296,7 +298,7 @@ function thumb(image,label,video){
 const vcard=(v,key,i)=>`<button class="card rv" data-open="${key}:${i}">
   <div class="thumb">${thumb(v.thumbnail,'Add thumbnail or video',v.video)}<span class="play"></span></div>
   <h3>${T(v.title)}</h3><p>${T(v.description)}</p>
-  <div class="meta">${esc(v.category)} · My contribution: ${T(v.contribution)}</div></button>`;
+  <div class="meta">${esc(v.category)}${T(v.contribution)?` · My contribution: ${T(v.contribution)}`:''}</div></button>`;
 
 /* hero reel: first four videos, duplicated into an endlessly scrolling track */
 const reelItem=(v,i)=>`<button data-open="videos:${i}"><div class="thumb">${isFile(safe(v.video))?`<video src="${esc(safe(v.video))}#t=0.5" ${v.thumbnail?`poster="${esc(v.thumbnail)}"`:''} muted loop playsinline preload="metadata"></video>`:thumb(v.thumbnail,'Video: your work here',v.video)}<span class="play"></span></div><span class="lab">${esc(v.category)}</span></button>`;
@@ -347,7 +349,7 @@ function open(key,i){
     h=(im.length?`<div class="stage"><div class="slides" tabindex="0">${im.map((s,n)=>`<img src="${esc(s)}" alt="${esc(plain(v.title))}, slide ${n+1}">`).join('')}</div></div>${im.length>1?'<div class="arrows"><button data-dir="-1">← Previous</button><button data-dir="1">Next →</button></div>':''}`
       :(!v.text&&!v.link?'<div class="stage"><p class="empty">Sample placeholder. Add images, text or a link for this item in content.js.</p></div>':''))
       +`<h3>${T(v.title)}</h3><p>${T(v.description)}</p>`+(v.text?`<div class="script-text">${esc(v.text)}</div>`:'')+(v.link?ext(v.link,'Open full sample'):'');
-  }else h=player(v)+`<h3>${T(v.title)}</h3><p>${T(v.description)}</p><p class="meta">${esc(v.category)} · My contribution: ${T(v.contribution)}</p>`;
+  }else h=player(v)+`<h3>${T(v.title)}</h3>${T(v.description)?`<p>${T(v.description)}</p>`:''}<p class="meta">${esc(v.category)}${T(v.contribution)?` · My contribution: ${T(v.contribution)}`:''}</p>`;
   $('#vbody').innerHTML=h;view.showModal();$('#reeltrack')?.classList.add('paused');
 }
 view.addEventListener('close',()=>{$('#vbody').innerHTML='';$('#reeltrack')?.classList.remove('paused')});
@@ -366,7 +368,6 @@ function showCase(id){
   ${row('The brand',`<p>${T(b.intro)}</p>`)}${row('Objectives',list(b.objectives))}${row('My role & contributions',list(b.responsibilities))}
   ${row('Content strategy',rich(b.strategy))}${row('Execution',rich(b.execution))}
   ${row('Deliverables',`<div class="dgrid">${b.deliverables.map((d,i)=>`<button class="card" data-del="${n}:${i}"><div class="thumb">${thumb(d.image,'Add '+d.type.toLowerCase(),d.link)}${d.type==='Video'?'<span class="play"></span>':''}</div><h3>${T(d.title)}</h3><div class="meta">${esc(d.type)}</div></button>`).join('')}</div>`)}
-  ${row('Results',`<div class="metrics">${b.results.map(r=>`<div><b>${T(r.value)}</b>${T(r.label)}</div>`).join('')}</div>`)}
   </article>`;
   if(!box.open)box.showModal();box.scrollTop=0;
 }
@@ -391,7 +392,7 @@ document.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&
 
 /* contact */
 const C=S.contact;
-$('#links').innerHTML=[['Email',C.email],['LinkedIn',C.linkedin],['Instagram',C.instagram],['TikTok',C.tiktok],['X',C.x]].filter(([l,v])=>v||l==='Email'||l==='LinkedIn').map(([l,v])=>`<li><b>${l}</b>${v?`<a href="${esc(safe(l==='Email'?'mailto:'+v:v))}" ${l==='Email'?'':'target="_blank" rel="noopener"'}>${esc(l==='Email'?v:v.replace(/^https?:\/\/(www\.)?/,''))}</a>`:`<span class="ph">Add your ${l} ${l==='Email'?'address':'link'}</span>`}</li>`).join('');
+$('#links').innerHTML=[['Email',C.email],['LinkedIn',C.linkedin],['Instagram',C.instagram],['TikTok',C.tiktok],['X',C.x]].filter(([l,v])=>v).map(([l,v])=>`<li><b>${l}</b><a href="${esc(safe(l==='Email'?'mailto:'+v:v))}" ${l==='Email'?'':'target="_blank" rel="noopener"'}>${esc(l==='Email'?v:v.replace(/^https?:\/\/(www\.)?/,''))}</a></li>`).join('');
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,st=$('#status');
   if(C.formEndpoint){
