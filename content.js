@@ -113,7 +113,7 @@ window.SITE = {
         "Communicated the platform's value clearly to encourage sign-ups and participation."
       ],
       deliverables: [
-        { type: "Video", title: "[Shyne video title]", image: "", link: "videos/shyne-1.mp4" }
+        { type: "Video", title: "Introducing Shyne: a platform for African creatives", image: "", link: "videos/shyne-1.mp4" }
       ]
     },
     {
@@ -151,8 +151,8 @@ window.SITE = {
         "Followed up on audience enquiries through WhatsApp to support conversion."
       ],
       deliverables: [
-        { type: "Video", title: "[Virtual Haven video 1 title]", image: "", link: "videos/virtualhaven-2.mov" },
-        { type: "Video", title: "[Virtual Haven video 2 title]", image: "", link: "videos/virtualhaven-1.mov" },
+        { type: "Video", title: "What Virtual Assistant training really involves", image: "", link: "videos/virtualhaven-2.mov" },
+        { type: "Video", title: "Your path to becoming a Virtual Assistant", image: "", link: "videos/virtualhaven-1.mov" },
         { type: "Carousel", title: "Stop trying to build 5 income skills", image: "", link: "https://drive.google.com/file/d/1Joj1rnktJgnVtP4DHEG_ZOtAmbMi7npK/view" }
       ]
     }
