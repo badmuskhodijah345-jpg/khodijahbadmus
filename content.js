@@ -44,7 +44,7 @@ window.SITE = {
     {
       id: "pendpay",
       name: "Pendpay",
-      cover: "images/pendpay-cover.jpg",
+      cover: "images/pendpay.webp",
       summary: "Content marketing for a fintech brand: awareness, education and trust.",
       intro: "Pendpay is a fintech brand focused on digital payment solutions, providing services that help users carry out financial transactions securely and safely.",
       objectives: [
@@ -80,8 +80,8 @@ window.SITE = {
         { value: "[—]", label: "[Metric name]" }
       ],
       deliverables: [
-        { type: "Video", title: "[Pendpay video 1 title]", image: "", link: "https://drive.google.com/file/d/1dKo6Xb5bWlxXh-nk5WlYRKkD1pOOUTQs/view" },
-        { type: "Video", title: "[Pendpay video 2 title]", image: "", link: "https://drive.google.com/file/d/18ds4kC4HhGo0-XUJ8b3N6Ltage6Xr0S5/view" }
+        { type: "Video", title: "[Pendpay video 1 title]", image: "", link: "videos/pendpay-1.mp4" },
+        { type: "Video", title: "[Pendpay video 2 title]", image: "", link: "videos/pendpay-2.mp4" }
       ]
     },
     {
